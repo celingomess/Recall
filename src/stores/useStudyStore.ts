@@ -45,7 +45,7 @@ export const useStudyStore = create<StudyStore>()(
         ...d,
         masteryPercentage: 0,
         lastStudied: 'Nunca',
-        cards: d.cards.map((c) => ({ ...c, repetitions: 0, interval: 1, status: 'new' as const })),
+        cards: d.cards.map((c) => ({ ...c, repetitions: 0, interval: 1, status: 'new' as const, lastStudied: undefined })),
       })),
       selectedFolderId: 'folder-dataprev',
       activeDeckId: null,
@@ -215,13 +215,13 @@ export const useStudyStore = create<StudyStore>()(
             ...d,
             masteryPercentage: 0,
             lastStudied: 'Nunca',
-            cards: d.cards.map((c) => ({ ...c, repetitions: 0, interval: 1, status: 'new' as const })),
+            cards: d.cards.map((c) => ({ ...c, repetitions: 0, interval: 1, status: 'new' as const, lastStudied: undefined })),
           })),
         }));
       },
     }),
     {
-      name: 'recall-flashcard-storage-v4',
+      name: 'recall-flashcard-storage-v5',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         folders: state.folders,
